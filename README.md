@@ -13,6 +13,7 @@ Works fully offline with no API key; add any provider's API key and the same sto
 [![PyPI](https://img.shields.io/pypi/v/promptforge-video)](https://pypi.org/project/promptforge-video/)
 [![Python](https://img.shields.io/pypi/pyversions/promptforge-video)](https://pypi.org/project/promptforge-video/)
 [![lis022892-dot/promptforge-ai MCP server](https://glama.ai/mcp/servers/lis022892-dot/promptforge-ai/badges/score.svg)](https://glama.ai/mcp/servers/lis022892-dot/promptforge-ai)
+[![M8ven Verified](https://m8ven.ai/badge/mcp/lis022892-dot-promptforge-ai-cgde4q?v=558106ff8baee0933ab019c5055f6489&variant=verified)](https://m8ven.ai/mcp/lis022892-dot/promptforge-ai)
 
 > **Part of the Forge series** — after storyboarding, slice the long video with [ClipForge](https://github.com/lis022892-dot/clipforge).
 

@@ -10,6 +10,7 @@
 ![CI](https://github.com/lis022892-dot/promptforge-ai/actions/workflows/ci.yml/badge.svg)
 [![PyPI](https://img.shields.io/pypi/v/promptforge-video)](https://pypi.org/project/promptforge-video/)
 [![Python](https://img.shields.io/pypi/pyversions/promptforge-video)](https://pypi.org/project/promptforge-video/)
+[![M8ven Verified](https://m8ven.ai/badge/mcp/lis022892-dot-promptforge-ai-cgde4q?v=558106ff8baee0933ab019c5055f6489&variant=verified)](https://m8ven.ai/mcp/lis022892-dot/promptforge-ai)
 
 > **Forge 系列** —— 分镜做完之后，用 [ClipForge](https://github.com/lis022892-dot/clipforge) 把长视频切片。
 
