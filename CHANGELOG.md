@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.6.2 — 2026-12-14
+
+- **MCP tool annotations**: all 33 MCP tools now declare the four
+  standard hints (`readOnlyHint`, `destructiveHint`, `idempotentHint`,
+  `openWorldHint`), valued per tool behaviour — the four
+  provider-capable storyboard tools are open-world and non-idempotent
+  (optional external LLM API), the rest are read-only, non-destructive,
+  idempotent, closed-world local computation/file reads. Required by
+  the OpenAI MCP directory; flagged by the M8ven Trust Index audit.
+  Guarded by `tests/test_mcp_annotations.py`.
+
 ## 2.6.1 — 2026-12-12
 
 Patch release from a full bug hunt (every defect reproduced

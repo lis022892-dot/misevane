@@ -512,6 +512,28 @@ TOOLS = [
     },
 ]
 
+# MCP tool annotations (v2.6.2): every tool declares all four hints.
+# Values follow each tool's real behaviour, in three classes:
+# - Provider-capable (make_storyboard, storyboard_srt, preview_storyboard,
+#   share_card): with provider != "local" they call an external LLM API, so
+#   openWorldHint=True and idempotentHint=False (provider output varies and
+#   each call may spend API credits). They only return text and never modify
+#   the local environment, so readOnlyHint=True, destructiveHint=False.
+# - Local file readers (check_skill, reference_qc, resume_plan): read a
+#   folder/file the caller names, write nothing; same input, same result.
+# - Everything else: pure local deterministic computation over the
+#   arguments (no file writes, no network, no randomness), so read-only,
+#   non-destructive, idempotent, closed-world.
+_PROVIDER_TOOLS = {"make_storyboard", "storyboard_srt", "preview_storyboard", "share_card"}
+for _tool in TOOLS:
+    _tool["annotations"] = {
+        "readOnlyHint": True,
+        "destructiveHint": False,
+        "idempotentHint": _tool["name"] not in _PROVIDER_TOOLS,
+        "openWorldHint": _tool["name"] in _PROVIDER_TOOLS,
+    }
+del _tool
+
 
 def handle(req: dict) -> dict | None:
     method, rid = req.get("method"), req.get("id")

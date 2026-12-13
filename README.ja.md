@@ -14,6 +14,8 @@ API key がなくても完全オフラインで動作します。いずれかの
 [![Python](https://img.shields.io/pypi/pyversions/promptforge-video)](https://pypi.org/project/promptforge-video/)
 [![lis022892-dot/promptforge-ai MCP server](https://glama.ai/mcp/servers/lis022892-dot/promptforge-ai/badges/score.svg)](https://glama.ai/mcp/servers/lis022892-dot/promptforge-ai)
 
+MCP 33 ツールすべてが annotations 4 項目（`readOnlyHint`/`destructiveHint`/`idempotentHint`/`openWorldHint`）を実挙動に基づいて宣言しています（v2.6.2）。
+
 > **Forge シリーズの一部** — 絵コンテの後は、[ClipForge](https://github.com/lis022892-dot/clipforge) で長編動画を切り分けましょう。
 
 ## Auto：一行の入力で、制作パッケージが出力されます
