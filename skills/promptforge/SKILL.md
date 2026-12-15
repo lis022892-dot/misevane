@@ -3,7 +3,7 @@ name: promptforge
 description: Builds AI short-video storyboards, five-stage cinematic prompts, compositor shot-card prompts, character consistency sheets and HTML preview/share-card pages from one-line ideas, validates prompts against Seedance/Kling model limits, and safety-checks other Agent Skills before installation. Use when the user wants a video storyboard or shot list, a film-grade video prompt, a shot that must look photographed not rendered, a prompt scored or fixed, a character sheet, or a safety report on a skill folder.
 license: MIT
 metadata:
-  version: 2.7.0
+  version: 2.8.0
   homepage: https://github.com/lis022892-dot/promptforge-ai
 ---
 
@@ -46,6 +46,7 @@ from a checkout of the repository.
 | A prompt that must not read as fake (real process mechanics) | `promptforge realism "<idea>" --prompt <file>` — detects the real-world process pack (makeup/cooking/drinks/crafts/instrument/sports/gardening/painting), prints its staging block (preparation, tool loading, contact pattern, gradual build, check-and-adjust, material behaviour), and scores the prompt for fake tells (prop contact, instant transformation, catalogue-perfect set, split panels, powder-cloud physics); exit 1 below 80. `auto` already injects the staging block and repairs misses per shot. Add `--gravity earth|moon|space --restitution <0-1> --friction <n>` for the v2.5 quantified physics sentence |
 | Camera numbers instead of adjectives (v2.5) | `promptforge camera table` for the focal↔vertical-FOV bands (24/35/50/85mm); `camera spec --focal 50 --dolly 3,1.5 --damping` builds a spec (dolly moves the camera, zoom changes focal — declare one); `camera lint spec.json` flags undeclared push-ins and near-pole tilts (exit 1) |
 | Motion spec as a playable animation file (v2.5) | `promptforge lottie --spec motion.json --out anim.json` exports Lottie JSON (null/shape layers, ks keyframes, springs sampled); `--check anim.json` validates structure. No spec = personality demo |
+| Code animation timing / export (v2.8) | `promptforge anim counter --to 188869` frame-sampled numeric tween landing exactly on the value; `anim choreo steps.json --lag-ratio 0.5` sequence/parallel/any timing table; `anim export board.json --target remotion\|manim\|gif` one board to a Remotion composition spec, Manim scene skeleton, or GIF preview plan; `anim rates` lists Manim-style rate functions |
 
 ## Key options
 

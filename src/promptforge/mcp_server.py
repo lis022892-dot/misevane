@@ -457,6 +457,7 @@ TOOLS = [
                 "spring": {"type": "object", "description": "Spring spec (v2.5): {stiffness,damping,mass} or {duration_ms,bounce} or a spring name — returns analytic settle frames (Motion parameter model, MIT)"},
                 "stagger": {"type": "object", "description": "Stagger spec (v2.5): {each_ms, count, from: start|center|end|grid, delay_children_ms, when, distances} — returns per-item delays"},
                 "fps": {"type": "number", "description": "Frame rate for spring settle estimates (default 24)"},
+                "anim": {"type": "object", "description": "Code-animation layer: {counter:{start,end,duration_ms,rate,fps,decimals,prefix,suffix}} frame-sampled numeric tween, {choreography:{steps:[{name,duration_ms|seconds,rate}],mode:sequence|parallel|any,lag_ratio,fps}} timing table, {gradient:{stops,steps,rate}}, {stroke:{path_length_px,duration_ms,rate}}, {export:{target:remotion|manim|gif,board,fps,...}} one-board export, or {rate:name} for rate-function samples (linear/smooth/rush_into/rush_from/slow_into/double_smooth/there_and_back/there_and_back_with_pause/wiggle/exponential_decay)"},
             },
         },
     },
@@ -948,6 +949,9 @@ def handle(req: dict) -> dict | None:
             if args.get("genre"):
                 payload["genre_personality"] = personality(
                     personality_for_genre(args["genre"]))
+            if args.get("anim") is not None:
+                from .anim import anim_payload
+                payload["anim"] = anim_payload(args["anim"])
             if not payload:
                 payload["personalities"] = list_personalities()
             text = json.dumps(payload, ensure_ascii=False, indent=2,

@@ -227,6 +227,35 @@ def main(argv: list[str] | None = None) -> int:
     lo.add_argument("--out", default=None, metavar="JSON", help="write the Lottie JSON to this file (default: print)")
     lo.add_argument("--check", default=None, metavar="JSON", help="validate an existing Lottie JSON file instead; exit 1 on errors")
 
+    an = sub.add_parser("anim", help="code-animation layer: Manim-style rate functions, numeric counter tweens, choreography combinators (sequence/parallel/any + lag_ratio), and one-board exports to a Remotion composition spec, a Manim scene skeleton, or a GIF preview plan")
+    an_sub = an.add_subparsers(dest="anim_cmd", required=True)
+    anc = an_sub.add_parser("counter", help="frame-sampled numeric counter tween for stat shots (last frame lands exactly on the end value)")
+    anc.add_argument("--from", dest="start", type=float, default=0)
+    anc.add_argument("--to", dest="end", type=float, required=True)
+    anc.add_argument("--ms", type=float, default=1200)
+    anc.add_argument("--rate", default="slow_into", help="rate function: linear/smooth/rush_into/rush_from/slow_into/double_smooth/there_and_back/there_and_back_with_pause/wiggle/exponential_decay")
+    anc.add_argument("--fps", type=float, default=30)
+    anc.add_argument("--decimals", type=int, default=0)
+    anc.add_argument("--prefix", default="")
+    anc.add_argument("--suffix", default="")
+    anc.add_argument("--format", choices=["text", "json"], default="text")
+    anh = an_sub.add_parser("choreo", help="compose steps JSON ([{name,duration_ms|seconds,rate}]) into a frame-accurate timing table; exit 1 on lint errors")
+    anh.add_argument("steps", help="steps JSON file (list, or {\"steps\": [...]})")
+    anh.add_argument("--mode", choices=["sequence", "parallel", "any"], default="sequence")
+    anh.add_argument("--lag-ratio", type=float, default=0.0, help="each step starts this fraction into the previous (Manim LaggedStart); 0=strict sequence, 1=simultaneous")
+    anh.add_argument("--fps", type=float, default=30)
+    anh.add_argument("--format", choices=["text", "json"], default="text")
+    ane = an_sub.add_parser("export", help="export a storyboard JSON to a Remotion composition spec, a Manim scene skeleton, or a GIF preview plan")
+    ane.add_argument("board", help="storyboard JSON file")
+    ane.add_argument("--target", choices=["remotion", "manim", "gif"], default="remotion")
+    ane.add_argument("--fps", type=float, default=30)
+    ane.add_argument("--width", type=int, default=1080)
+    ane.add_argument("--height", type=int, default=1920)
+    ane.add_argument("--lag-ratio", type=float, default=0.0, help="manim target: LaggedStart lag_ratio")
+    ane.add_argument("--out", default=None, help="write output to this file (default: print)")
+    anr = an_sub.add_parser("rates", help="list the rate-function table with use cases")
+    anr.add_argument("--format", choices=["text", "json"], default="text")
+
     fp = sub.add_parser("fix-prompt", help="rebuild a naive video prompt as a five-stage cinematic prompt, with before/after lint scores")
     fp.add_argument("prompt", nargs="?", help="the naive prompt text (or use --file)")
     fp.add_argument("--file", default=None, help="read the prompt from a text file instead")
@@ -1121,6 +1150,98 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(text)
         return 0
+    if args.cmd == "anim":
+        from .anim import (choreography, counter_spec, export_manim,
+                           export_remotion, gif_preview_spec, list_rates)
+        try:
+            if args.anim_cmd == "rates":
+                rows = list_rates()
+                if args.format == "json":
+                    print(json.dumps(rows, ensure_ascii=False, indent=2))
+                else:
+                    for r in rows:
+                        print(f"{r['name']:<28} {r['use']}")
+                return 0
+            if args.anim_cmd == "counter":
+                result = counter_spec(
+                    args.start, args.end, duration_ms=args.ms,
+                    rate=args.rate, fps=args.fps,
+                    decimals=args.decimals, prefix=args.prefix,
+                    suffix=args.suffix)
+                if args.format == "json":
+                    print(json.dumps(result, ensure_ascii=False,
+                                     indent=2))
+                else:
+                    for f in result["frames"]:
+                        print(f"f{f['frame']:>3} {f['t_ms']:>5}ms  "
+                              f"{f['text']}")
+                    for f in result["findings"]:
+                        print(f"[{f['level']}] {f['rule']}: "
+                              f"{f['message']} — {f['fix']}",
+                              file=sys.stderr)
+                return 1 if any(f["level"] == "error"
+                                for f in result["findings"]) else 0
+            if args.anim_cmd == "choreo":
+                raw = json.loads(Path(args.steps).read_text(
+                    encoding="utf-8"))
+                steps = raw["steps"] if isinstance(raw, dict) else raw
+                result = choreography(steps, mode=args.mode,
+                                      lag_ratio=args.lag_ratio,
+                                      fps=args.fps)
+                if args.format == "json":
+                    print(json.dumps(result, ensure_ascii=False,
+                                     indent=2))
+                else:
+                    for s in result["steps"]:
+                        print(f"{s['name']:<24} f{s['start_frame']:>4} "
+                              f"+{s['duration_frames']:>3}f  "
+                              f"{s['start_ms']:g}-{s['end_ms']:g}ms  "
+                              f"{s['rate']}")
+                    print(f"total {result['total_ms']:g}ms / "
+                          f"{result['total_frames']} frames "
+                          f"at {args.fps:g}fps ({args.mode}, "
+                          f"lag_ratio={args.lag_ratio:g})")
+                    for f in result["findings"]:
+                        print(f"[{f['level']}] {f['rule']}: "
+                              f"{f['message']} — {f['fix']}",
+                              file=sys.stderr)
+                return 1 if any(f["level"] == "error"
+                                for f in result["findings"]) else 0
+            # export
+            board = json.loads(Path(args.board).read_text(
+                encoding="utf-8"))
+            if args.target == "remotion":
+                result = export_remotion(board, fps=args.fps,
+                                         width=args.width,
+                                         height=args.height)
+                text = json.dumps(result, ensure_ascii=False, indent=2)
+            elif args.target == "manim":
+                result = export_manim(board=board,
+                                      lag_ratio=args.lag_ratio)
+                text = result["code"]
+            else:
+                total_s = sum(float(s.get("seconds")
+                                    or s.get("duration_seconds") or 0)
+                              for s in board.get("shots", []))
+                result = gif_preview_spec(
+                    total_s, fps=min(args.fps, 15),
+                    width=min(args.width, 480),
+                    height=round(min(args.width, 480)
+                                 * args.height / args.width))
+                text = json.dumps(result, ensure_ascii=False, indent=2)
+            if args.out:
+                Path(args.out).write_text(
+                    text if text.endswith("\n") else text + "\n",
+                    encoding="utf-8")
+                print(f"anim export written: {args.out} "
+                      f"(target={args.target})")
+            else:
+                print(text)
+            return 0
+        except (OSError, json.JSONDecodeError, ValueError,
+                KeyError) as exc:
+            print(f"promptforge: {exc}", file=sys.stderr)
+            return 2
     if args.cmd == "fix-prompt":
         from .fixprompt import fix_prompt, format_fix_report
 

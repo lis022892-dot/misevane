@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.8.0 — 2026-12-15
+
+- **Code-animation layer** (`anim.py`, new): quantified timing for
+  programmatic motion, learned from a 14-repo open-source animation
+  roundup verified one by one (MIT sources adapted with attribution
+  in the module header; remotion-dev/skills has no license detected
+  and was method-only; Blender/GPL, lume and stale TweenJS skipped).
+  Manim-style rate functions (smooth/rush_into/rush_from/slow_into/
+  there_and_back family/wiggle/exponential_decay), frame-sampled
+  numeric counter tweens that land exactly on the claimed value,
+  hex color/gradient sampling, SVG stroke-draw plans, and
+  choreography combinators (sequence/parallel/any) with Manim
+  LaggedStart `lag_ratio` plus lint. One storyboard exports to a
+  frame-accurate Remotion composition spec, a Manim scene skeleton,
+  or a GIF preview plan (256-color palette cap, centisecond delay,
+  size estimate). CLI: `promptforge anim counter|choreo|export|
+  rates`; MCP `motion_spec` gains an `anim` object (tool count
+  stays 33). 15 new tests, 929 total.
+
 ## 2.7.0 — 2026-12-15
 
 - **Portrait realism layer** (`portrait.py`, new): locked-face
