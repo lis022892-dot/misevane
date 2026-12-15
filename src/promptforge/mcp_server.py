@@ -130,6 +130,11 @@ TOOLS = [
                 "restitution": {"type": "number", "description": "Bounce 0-1 (0.1-0.3 wood/flesh, 0.6-0.8 basketball)"},
                 "friction": {"type": "number", "description": "Friction (0.1 ice, 0.5 wood floor, >=1 rubber)"},
                 "damping": {"type": "number", "description": "Linear damping (0 vacuum, 0.5 water drag)"},
+                "portrait": {"type": "boolean", "default": False, "description": "Portrait layer (v2.7): also return the locked-face micro-motion block (irregular frame-snapped blinks, gaze-head-hair lag chain, safe turn, dynamic anti-face-swap negatives) and, with prompt, reference-conflict + negation lint findings"},
+                "pose": {"type": "string", "default": "front", "enum": ["front", "three_quarter_left", "three_quarter_right"], "description": "Lock-frame face pose for the safe-turn rule"},
+                "device": {"type": "string", "enum": ["phone", "dv", "vhs", "super8", "cctv", "clean"], "description": "Camera-layer flaw pack (flaws in focus/exposure/framing, skin stays clean)"},
+                "emotion": {"type": "string", "description": "Expression plan: restrained_amusement, hurt_held_back, disappointment, restrained_anger, alarm, contempt, numbness, heart_moved"},
+                "has_reference": {"type": "boolean", "default": True, "description": "Whether a lock portrait/first frame is attached"},
             },
             "required": ["idea"],
         },
@@ -595,6 +600,20 @@ def handle(req: dict) -> dict | None:
                 report = realism_score(args["prompt"], args["idea"])
                 report["repairs"] = realism_repairs(report["misses"])
                 out["score"] = report
+            if args.get("portrait"):
+                from .portrait import (negation_lint, portrait_block,
+                                       reference_conflict_lint)
+                out["portrait_block"] = portrait_block(
+                    pose=args.get("pose", "front"),
+                    device=args.get("device"),
+                    emotion=args.get("emotion"))
+                if args.get("prompt"):
+                    out["portrait_lint"] = (
+                        reference_conflict_lint(
+                            args["prompt"],
+                            has_reference=bool(
+                                args.get("has_reference", True)))
+                        + negation_lint(args["prompt"]))
             text = json.dumps(out, ensure_ascii=False, indent=2)
         elif name == "camera_spec":
             from .cameramoves import (build_camera_spec,

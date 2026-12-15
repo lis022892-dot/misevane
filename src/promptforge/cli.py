@@ -139,6 +139,34 @@ def main(argv: list[str] | None = None) -> int:
                     help="friction coefficient (0.1 ice, 0.5 wood floor, >=1 rubber)")
     rl.add_argument("--damping", type=float, default=0.1,
                     help="linear damping (0 vacuum, 0.5 water drag)")
+    rl.add_argument("--portrait", action="store_true",
+                    help="portrait layer (v2.7): append the locked-face "
+                         "micro-motion block (irregular frame-snapped "
+                         "blinks, gaze-head-hair lag chain, safe turn, "
+                         "dynamic anti-face-swap negatives) and, with "
+                         "--prompt, lint the prompt for text that fights "
+                         "the lock frame plus visible-object negations")
+    rl.add_argument("--pose", default="front",
+                    choices=["front", "three_quarter_left",
+                             "three_quarter_right"],
+                    help="lock-frame face pose for the safe-turn rule "
+                         "(default front)")
+    rl.add_argument("--device", default=None,
+                    choices=["phone", "dv", "vhs", "super8", "cctv",
+                             "clean"],
+                    help="camera-layer flaw pack for --portrait "
+                         "(flaws stay in focus/exposure/framing, "
+                         "skin stays clean)")
+    rl.add_argument("--emotion", default=None,
+                    help="expression plan to fold into --portrait "
+                         "(restrained_amusement, hurt_held_back, "
+                         "disappointment, restrained_anger, alarm, "
+                         "contempt, numbness, heart_moved)")
+    rl.add_argument("--has-reference", action=argparse.BooleanOptionalAction,
+                    default=True,
+                    help="whether a lock portrait/first frame is "
+                         "attached (default yes; --no-has-reference "
+                         "silences the reference-conflict lint)")
 
     ss = sub.add_parser("shotspec", help="single-shot spec (v2.6): cut one continuous shot into a second-by-second timeline (0.3-0.6s segments with timecodes and perception order), a physical camera trajectory (path verbs, roll, blur, near/far parallax), a BPM beat map with turn points aligned to the nearest beat, element-derived negatives (window frame -> no bent frames, roll -> no auto-leveled horizon), and light-zone transitions; prints paste-ready prompt text or JSON")
     ss.add_argument("idea", help="the one-line idea for the single shot")
@@ -871,6 +899,16 @@ def main(argv: list[str] | None = None) -> int:
                 return 2
         print(realism_block(args.idea, args.style,
                             compact=args.compact, physics=physics))
+        if args.portrait:
+            from .portrait import portrait_block
+            print()
+            try:
+                print(portrait_block(pose=args.pose,
+                                     device=args.device,
+                                     emotion=args.emotion))
+            except ValueError as exc:
+                print(f"promptforge: {exc}", file=sys.stderr)
+                return 2
         if args.prompt:
             try:
                 text = Path(args.prompt).read_text(encoding="utf-8")
@@ -893,6 +931,18 @@ def main(argv: list[str] | None = None) -> int:
                 print("repairs:")
                 for sentence in fixes:
                     print(f"  + {sentence}")
+            if args.portrait:
+                from .portrait import (negation_lint,
+                                       reference_conflict_lint)
+                findings = (reference_conflict_lint(
+                                text,
+                                has_reference=args.has_reference)
+                            + negation_lint(text))
+                print()
+                print(f"portrait lint: {len(findings)} finding(s)")
+                for f in findings:
+                    print(f"  [!] {f['rule']}: {f['span']!r}")
+                    print(f"      fix: {f['fix']}")
             return 0 if r["score"] >= REALISM_THRESHOLD else 1
         return 0
     if args.cmd == "shotspec":

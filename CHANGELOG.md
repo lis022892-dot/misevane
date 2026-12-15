@@ -1,5 +1,35 @@
 # Changelog
 
+## 2.7.0 — 2026-12-15
+
+- **Portrait realism layer** (`portrait.py`, new): locked-face
+  anti-face-swap and anti-mannequin toolkit, learned from a
+  15-repo open-source roundup verified one by one (MIT sources
+  adapted with attribution in the module header; unlicensed
+  sources method-only). `reference_conflict_lint` flags prompt
+  text that re-describes face shape, features, outfit or generic
+  beauty next to a lock portrait — text beats image and swaps the
+  face. `blink_schedule` emits irregular, frame-snapped blink
+  times with mixed types and an end-mid-reopen cut.
+  `micro_motion_block` writes the gaze -> head -> hair lag chain
+  with numbers, anatomical blinks, a travelling catchlight and a
+  space-fixed light patch; secondary motion only for elements
+  actually visible in the lock frame. `safe_turn` says which way
+  a three-quarter face may turn without inventing the unseen
+  half. `negation_lint` flags negations naming visible objects
+  ("no blur" summons blur) with positive rewrites.
+  `expression_plan` maps pressure/amplitude/control axes to
+  visible facial anatomy with a leak chain and beat-count
+  duration. `camera_flaw_block` keeps device flaws (focus hunt,
+  exposure drift, late follow) on the camera layer so skin stays
+  clean — the house micro-flaw standard overrides the roundup's
+  add-pores advice. `portrait_negatives` assembles the
+  anti-face-swap negative list from what the frame contains.
+  CLI: `promptforge realism "idea" --portrait [--pose ...]
+  [--device phone] [--emotion ...] [--prompt file]`; MCP
+  `realism_check` gains `portrait`/`pose`/`device`/`emotion`/
+  `has_reference` (tool count unchanged at 33). Also `reference_lock_block` (stable token + inherit list + do-not-inherit list + inherit-nothing-else), `reference_set_plan` (photo set designed backwards from the shots), `negative_routing` (per-model negative phrasing: Runway backfires on "no X", Veo wants noun phrases), and `character_passport` (word-for-word identity text, six-expression grid, voice line sized in wpm). 16 new tests.
+
 ## 2.6.2 — 2026-12-14
 
 - **MCP tool annotations**: all 33 MCP tools now declare the four

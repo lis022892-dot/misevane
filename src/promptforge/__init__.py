@@ -1,6 +1,6 @@
 """PromptForge AI — local-first storyboard + Agent Skill tools."""
 
-__version__ = "2.6.2"
+__version__ = "2.7.0"
 
 # v2.5/v2.6 layer modules, exposed for library users (the CLI and
 # MCP server import the same submodules directly).
