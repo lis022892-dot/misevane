@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/logo.svg" width="160" alt="PromptForge logo"></p>
+
 # PromptForge AI 🔨
 
 <!-- mcp-name: io.github.lis022892-dot/promptforge -->
