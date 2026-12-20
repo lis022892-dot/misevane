@@ -83,7 +83,7 @@ npx @modelcontextprotocol/inspector promptforge mcp
 npx @modelcontextprotocol/inspector python -m promptforge.mcp_server
 ```
 
-Open the printed local URL, confirm all twelve tools appear under
+Open the printed local URL, confirm all 33 tools appear under
 *Tools*, and call `make_storyboard` with `{"idea": "a funny cat chef"}`
 as a smoke test. Request/response JSON is visible in the Inspector's
 history panel — the fastest way to see exactly what a host sends.
@@ -99,19 +99,11 @@ provider key variables, all marked secret. Its shape is pinned by
 `tests/test_skill_pack.py`, and it passes the official tool's local
 check (`mcp-publisher validate` → "server.json is valid").
 
-**Submission status: prepared, not yet submitted.** The PyPI
-prerequisite is done — `promptforge-video` is live on PyPI, and the
-README carries the registry's ownership marker
-(`mcp-name: io.github.lis022892-dot/promptforge`; note the registry
-reads the marker from the *published* package, so it takes effect with
-the first release whose README contains it). The one remaining step is
-the maintainer's own GitHub login:
-
-```bash
-brew install mcp-publisher   # or the release binary
-mcp-publisher login github
-mcp-publisher publish        # reads ./server.json
-```
+**Submission status: published.** The server is live in the official MCP
+Registry as `io.github.lis022892-dot/promptforge` (v2.8.0, synced
+2026-12-18); the README carries the registry's ownership marker
+(`mcp-name: io.github.lis022892-dot/promptforge`). The registry entry is
+re-synced on a three-day cadence when a release moves ahead of it.
 
 ## Tools
 
@@ -126,10 +118,14 @@ mcp-publisher publish        # reads ./server.json
 | `preview_storyboard` | `idea`, optional `total_seconds`, `shots`, `platform`, `provider`, `model`, `reference`, `grid` (6/9), `review_json` | The storyboard as one self-contained HTML preview page (v0.6); with `grid`, the print-ready panel grid with review badges (v1.9) |
 | `fix_prompt` | `prompt`, optional `genre`, `duration`, `aspect`, `camera` | Before/after lint scores plus the rebuilt five-stage cinematic prompt (v0.6) |
 | `qc_storyboard` | `board_json`, optional `observations_json` | Per-shot snapshot frame-QC checklist, or the scored four-level verdict (ready / post_fix / regenerate_segment / reject) when observations are given (v1.3) |
+| `direct_voice` | `line`, optional `emotion`, `design` | Directed voice spec for one dialogue line (emotion arc, stress word, pauses, pace) plus Chatterbox parameters; with `design`, a structured voice-design spec rendered per engine (v1.6) |
+| `reference_qc` | `path` (WAV) | Voice-cloning reference QC: silence, clipping, SNR estimate, best 3–15 s window, ready/fixable/unusable verdict (v1.6.2) |
+| `dub_plan` | `lines_json`, optional `target` | Translated lines fitted into original timing windows with pace verdicts and QC gates (v1.6.2) |
 | `narrative_check` | `board_json` or `board` | N1–N5 narrative beat rules over a storyboard: spine completeness, single turn at 40–75% with a value flip, dead-shot + opening/final mirror check, hook gate, causality & payoff discipline — 0–100 score over four dimensions, findings with severities, metrics, stranger-retell sentence (v1.7) |
 | `make_subtitles` | `transcript_json`, optional `format` (`srt`/`json`), `max_chars`, `max_seconds`, `speaker_labels` | Regrouped subtitle cues from WhisperX/Whisper word timings (v1.3) |
 | `make_shot_card` | `idea`, optional `genre`, `character`, `defects` (2–3 of light/lens/medium/focus/air), `action`, `dialogue`, `aspect`, `format` (`text`/`json`), `reference` | Compositor shot-card prompt: character lock → light list → imperfection list → blocking (v1.3) |
 | `share_card` | `idea`, optional `total_seconds`, `shots`, `platform`, `provider`, `model`, `reference` | The storyboard as a 1200×630 share-card HTML page (v1.3) |
+| `continue_storyboard` | `board_json` or `board`, optional `idea` | Continuation board inheriting character lock, light list, prop chain and action signature verbatim, previous final frame named as reference (v1.5) |
 | `auto_package` | `idea`, optional `model` (`generic`/`seedance`/`kling`/`veo`/`sora`), `seconds`, `aspect`, `genre`, `style` (`live`/`anime`), `reference`, `dry_run_gate` | A complete production package as text: MANIFEST (every score + known limit) plus every per-shot prompt, lint-checked to 18/18; with `dry_run_gate`, a blocked dry run withholds the shot prompts (v1.9) |
 | `estimate_budget` | `board_json` or `board`, optional `backend`, `attempts`, `images_per_shot`, `total_usd`, `threshold_usd`, `mode` | Budget-guard estimate: per-shot line items with retry buffer, low–high range, sample cost, guard verdict vs cap + approval threshold (v1.8) |
 | `list_backends` | optional `kind` (`video`/`image`/`tts`/`music`/`stock`/`render`) | Backend registry: capabilities, dialect bindings, planning cost models with stated price basis, license notes (v1.8) |
@@ -139,6 +135,9 @@ mcp-publisher publish        # reads ./server.json
 | `camera_moves` | optional `genre`, `emotion`, `moves[]`, `category` | Camera-move library: 29 moves with headings/speeds/cautions, genre+emotion suggestions, motion-seam check (30-degree rule, reversal bridge advice), lighting/emotion/composition taxonomy names (v2.0) |
 | `motion_spec` | optional `personality`, `easing`, `emotion`, `genre`, `spec`, `board`, `spring`, `stagger`, `anim` (v2.8 code-animation: counter/choreography/gradient/stroke/export/rate) | Motion design system (v2.1): four personalities (duration band, signature easing, overshoot), easing/spring tables, emotion-to-motion map, Disney-quantified lint (linear-spatial ban, stagger ≤500 ms, overshoot budgets, secondary/anticipation/follow-through, 1/3 rule, exit ratio), personality application to a board. Parameter system after LottieFiles' motion-design skill (MIT) |
 | `realism_check` | `idea`, optional `prompt`, `style`, `compact` | Realism layer (v2.4): detect the real-world process pack (makeup/cooking/drinks/crafts/instrument/sports/gardening/painting), return its staging block (preparation, tool loading, contact pattern, gradual build, check-and-adjust, material behaviour), and score a prompt for fake tells with repair sentences |
+| `camera_spec` | optional `focal_mm`, `move`, `spec` | Parametric camera: focal↔vertical-FOV bands, dolly vs zoom declared separately, inertia damping, undeclared-push-in lint (v2.5) |
+| `lottie_export` | `spec_json` | Motion spec exported as Lottie JSON (null/shape layers, ks keyframes, spring sampling) with structural validation (v2.5) |
+| `shot_spec` | `idea`, optional `seconds`, `bpm` | Single-shot spec: 0.3–0.6 s timecoded segments, camera-move trajectory templates, BPM beat map, element-derived negatives (v2.6) |
 | `resume_plan` | `state_path` | Segment checkpoint status + resume plan: segments to run, blocked segments, next segment (v1.8) |
 | `list_cases` | optional `genre` | Casebook technique library summaries `{id, title, genres, tags}` (v1.9) |
 | `get_case` | `case_id` (exact id or free text) | One case in full: technique dimensions, evidence, applies_when/avoid_when (v1.9) |

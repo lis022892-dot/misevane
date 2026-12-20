@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" viewBox="0 0 880 560" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15">
+<rect width="880" height="560" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+<circle cx="24" cy="22" r="6" fill="#ff5f56"/>
+<circle cx="46" cy="22" r="6" fill="#ffbd2e"/>
+<circle cx="68" cy="22" r="6" fill="#27c93f"/>
+<text x="370" y="27" fill="#8b949e">promptforge — zsh</text>
+<text x="24" y="67" fill="#3fb950" font-weight="bold">$</text>
+<clipPath id="type"><rect x="42" y="52" height="24" width="0"><animate attributeName="width" from="0" to="569" begin="0.3s" dur="1.1s" fill="freeze"/></rect></clipPath>
+<text x="42" y="67" fill="#e6edf3" clip-path="url(#type)">promptforge auto &quot;a girl cycles along the sea in Japan at dusk&quot;</text>
+<text x="24" y="96" fill="#e6edf3" opacity="0">Package: promptforge-package — 3 shots, genre travel, style live, model<animate attributeName="opacity" from="0" to="1" begin="1.70s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="119" fill="#e6edf3" opacity="0">    generic, 30s 16:9; beauty close-up: shot 2<animate attributeName="opacity" from="0" to="1" begin="2.05s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="142" fill="#e6edf3" opacity="0">Locks: prop @P01 &#x27;the signature prop&#x27;; force sequence: ground<animate attributeName="opacity" from="0" to="1" begin="2.40s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="165" fill="#3fb950" opacity="0">Lint: shot 1 18/18, shot 2 18/18, shot 3 18/18<animate attributeName="opacity" from="0" to="1" begin="2.75s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="188" fill="#3fb950" opacity="0">Narrative: 100/100 (pass, kishotenketsu) — a girl cycles along: an ordinary<animate attributeName="opacity" from="0" to="1" begin="3.10s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="211" fill="#e6edf3" opacity="0">    moment turns — what looked ordinary was the point<animate attributeName="opacity" from="0" to="1" begin="3.45s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="234" fill="#e6edf3" opacity="0">Tier-0 aesthetic: shot 1 100/100, shot 2 100/100, shot 3 100/100<animate attributeName="opacity" from="0" to="1" begin="3.80s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="257" fill="#e6edf3" opacity="0">Vividness: shot 1 100/100, shot 2 100/100, shot 3 100/100<animate attributeName="opacity" from="0" to="1" begin="4.15s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="280" fill="#e6edf3" opacity="0">Realism: shot 1 100/100 (generic), shot 2 100/100 (generic), shot 3 100/100<animate attributeName="opacity" from="0" to="1" begin="4.50s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="303" fill="#e6edf3" opacity="0">    (generic)<animate attributeName="opacity" from="0" to="1" begin="4.85s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="326" fill="#e6edf3" opacity="0">Next: generate each shots/shot-NN.txt, then run `promptforge qc<animate attributeName="opacity" from="0" to="1" begin="5.20s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="349" fill="#e6edf3" opacity="0">    storyboard.json` on the results.<animate attributeName="opacity" from="0" to="1" begin="5.55s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="372" fill="#e6edf3" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="5.90s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="395" fill="#2dd4bf" opacity="0">promptforge-package/<animate attributeName="opacity" from="0" to="1" begin="6.25s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="418" fill="#e6edf3" opacity="0">├── storyboard.md / storyboard.json<animate attributeName="opacity" from="0" to="1" begin="6.60s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="441" fill="#e6edf3" opacity="0">├── shots/shot-01.txt … shot-03.txt<animate attributeName="opacity" from="0" to="1" begin="6.95s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="464" fill="#e6edf3" opacity="0">├── shotcards.md   audio-plan.md<animate attributeName="opacity" from="0" to="1" begin="7.30s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="487" fill="#e6edf3" opacity="0">├── edit-decisions.json   qc-checklist.md<animate attributeName="opacity" from="0" to="1" begin="7.65s" dur="0.15s" fill="freeze"/></text>
+<text x="24" y="510" fill="#e6edf3" opacity="0">└── preview.html   share-card.html   MANIFEST.md<animate attributeName="opacity" from="0" to="1" begin="8.00s" dur="0.15s" fill="freeze"/></text>
+</svg>
