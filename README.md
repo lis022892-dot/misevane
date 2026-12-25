@@ -1,6 +1,8 @@
-<p align="center"><img src="docs/assets/logo.svg" width="160" alt="PromptForge logo"></p>
+<p align="center"><img src="docs/assets/logo.svg" width="160" alt="Misevane logo"></p>
 
-# PromptForge AI 🔨
+# Misevane 🔨
+
+*Formerly PromptForge AI — renamed 2026-12-25. `pip install misevane`; the `promptforge` command still works.*
 
 <!-- mcp-name: io.github.lis022892-dot/promptforge -->
 
@@ -19,8 +21,8 @@ that model. Pure Python standard library, zero dependencies either way.
 **English** | [中文版](README.zh.md)
 
 ![CI](https://github.com/lis022892-dot/promptforge-ai/actions/workflows/ci.yml/badge.svg)
-[![PyPI](https://img.shields.io/pypi/v/promptforge-video)](https://pypi.org/project/promptforge-video/)
-[![Python](https://img.shields.io/pypi/pyversions/promptforge-video)](https://pypi.org/project/promptforge-video/)
+[![PyPI](https://img.shields.io/pypi/v/misevane)](https://pypi.org/project/misevane/)
+[![Python](https://img.shields.io/pypi/pyversions/misevane)](https://pypi.org/project/misevane/)
 [![lis022892-dot/promptforge-ai MCP server](https://glama.ai/mcp/servers/lis022892-dot/promptforge-ai/badges/score.svg)](https://glama.ai/mcp/servers/lis022892-dot/promptforge-ai)
 [![M8ven Verified](https://m8ven.ai/badge/mcp/lis022892-dot-promptforge-ai-cgde4q?v=558106ff8baee0933ab019c5055f6489&variant=verified)](https://m8ven.ai/mcp/lis022892-dot/promptforge-ai)
 
@@ -37,7 +39,7 @@ that model. Pure Python standard library, zero dependencies either way.
 ## Quick start
 
 ```bash
-pip install promptforge-video
+pip install misevane
 
 promptforge auto "a girl cycles along the sea in Japan at dusk"
 ```
@@ -106,13 +108,13 @@ pipeline. Gallery with playable clips:
 ## MCP install
 
 No install needed with `uvx` — the server is
-[`promptforge-video`](https://pypi.org/project/promptforge-video/) on PyPI,
+[`misevane`](https://pypi.org/project/misevane/) on PyPI,
 started with the `mcp` argument:
 
 **Claude Code**
 
 ```bash
-claude mcp add promptforge -- uvx promptforge-video mcp
+claude mcp add promptforge -- uvx misevane mcp
 ```
 
 **Cursor** (`.cursor/mcp.json`) / **Claude Desktop** (`claude_desktop_config.json`)
@@ -120,7 +122,7 @@ claude mcp add promptforge -- uvx promptforge-video mcp
 ```json
 {
   "mcpServers": {
-    "promptforge": { "command": "uvx", "args": ["promptforge-video", "mcp"] }
+    "promptforge": { "command": "uvx", "args": ["misevane", "mcp"] }
   }
 }
 ```
@@ -130,12 +132,12 @@ claude mcp add promptforge -- uvx promptforge-video mcp
 ```json
 {
   "servers": {
-    "promptforge": { "command": "uvx", "args": ["promptforge-video", "mcp"], "type": "stdio" }
+    "promptforge": { "command": "uvx", "args": ["misevane", "mcp"], "type": "stdio" }
   }
 }
 ```
 
-Already `pip install`ed? Replace `uvx promptforge-video` with `promptforge`.
+Already `pip install`ed? Replace `uvx misevane` with `misevane` (or `promptforge`).
 Provider keys are read from the server process's environment — add an
 `env` block (e.g. `"env": { "XAI_API_KEY": "…" }`) and never commit a real
 key. All 33 tools, Inspector debugging and registry metadata:

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.9.0 — 2026-12-25
+
+- **Renamed: PromptForge AI → Misevane** (from mise-en-scène, staging
+  the scene). PyPI package is now `misevane`; CLI gains `misevane`
+  and keeps `promptforge` as an alias. The old `promptforge-video`
+  package stays as a transition pointer — do not uninstall anything,
+  just `pip install misevane` going forward.
+
 ## 2.8.0 — 2026-12-15
 
 - **Code-animation layer** (`anim.py`, new): quantified timing for

@@ -3,13 +3,13 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "promptforge-video"
-version = "2.8.0"
+name = "misevane"
+version = "2.9.0"
 description = "Local-first AI video storyboard generator with optional multi-provider LLM enhancement (Grok, OpenAI, Claude, Gemini, DeepSeek, OpenRouter, custom OpenAI-compatible endpoints), batch project-file mode, self-contained HTML storyboard previews, a cinematic prompt builder with lint + auto-fix, character consistency sheets, Agent Skill safety checker with scoring + SARIF, and an MCP server. No API key required."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "PromptForge Contributors" }]
+authors = [{ name = "Misevane Contributors" }]
 keywords = ["ai", "agent-skills", "mcp", "storyboard", "prompt-engineering", "short-video", "ai-video", "cinematic-prompts", "veo", "sora", "seedance", "kling", "text-to-video"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -35,6 +35,7 @@ Changelog = "https://github.com/lis022892-dot/promptforge-ai/blob/main/CHANGELOG
 Documentation = "https://github.com/lis022892-dot/promptforge-ai/blob/main/docs/USAGE.md"
 
 [project.scripts]
+misevane = "promptforge.cli:main"
 promptforge = "promptforge.cli:main"
 
 [tool.setuptools.packages.find]
