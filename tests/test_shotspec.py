@@ -23,7 +23,7 @@ SELFIE_IDEA = (
 
 
 def test_version_is_260():
-    assert __version__ == "2.8.0"
+    assert __version__ == "2.9.0"
 
 
 # ------------------------------------------------------------ timeline

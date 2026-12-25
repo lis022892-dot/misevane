@@ -164,7 +164,7 @@ manipulation, no voice/face cloning, no bypass of any platform rule. See
 ## Roadmap
 
 Shipped history lives in [CHANGELOG.md](CHANGELOG.md); the forward backlog
-is in [docs/ROADMAP.md](docs/ROADMAP.md). Current version: **2.8.0**.
+is in [docs/ROADMAP.md](docs/ROADMAP.md). Current version: **2.9.0**.
 
 ## Contributing
 
