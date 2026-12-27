@@ -10,7 +10,7 @@
 
 Local-first AI video toolkit: storyboard generator, character consistency
 sheets, realism and portrait locks, an Agent Skill safety checker, and an
-MCP server with 33 tools. Works fully offline with no API key; add any
+MCP server with 37 tools. Works fully offline with no API key; add any
 provider's key (Grok, OpenAI, Claude, Gemini, DeepSeek, OpenRouter, or your
 own OpenAI-compatible endpoint) and the same storyboards get enhanced by
 that model. Pure Python standard library, zero dependencies either way.
@@ -84,7 +84,7 @@ promptforge eval                                                     # 136-case 
 | 🎥 **Cinematic prompts** | Five-stage model-ready prompts (Seedance / Kling / Veo / Sora / Runway) with real camera/lens anchoring and per-second beats; `lint-prompt` scores any prompt against the 18-item checklist. Dialect validation checks documented per-model limits and warns precisely — never silently rewrites. |
 | ⏱️ **Motion & anim** | Quantified timing: four motion personalities, easing/spring tables, Disney-quantified lint (v2.1); code-animation layer (v2.8) with Manim-style rate functions, counter tweens that land exactly, choreography combinators, and Remotion / Manim / GIF export. |
 | 🛡️ **Skill safety checker** | Scans `SKILL.md` packs for hard-coded keys, destructive commands, pipe-to-shell installs, prompt-injection phrases, hidden unicode, unpinned downloads. 0–100 score, A–F grade, SARIF output. **Read-only: it never executes the skill.** Passes its own checker at 100/100. |
-| 🔌 **MCP server** | **33 tools** over stdio JSON-RPC for Claude Code, Cursor, VS Code and any MCP client — install snippets below, full table in [docs/MCP.md](docs/MCP.md). |
+| 🔌 **MCP server** | **37 tools** over stdio JSON-RPC for Claude Code, Cursor, VS Code and any MCP client — install snippets below, full table in [docs/MCP.md](docs/MCP.md). |
 | 🤖 **Optional LLM enhancement** | `--provider grok\|openai\|claude\|gemini\|deepseek\|openrouter\|custom\|auto`. Keys are env-only, never printed; no key or any API error → local offline result plus a clear notice. |
 | ✅ **Production guardrails** | Budget guard with retry buffer and approval threshold, asset license ledger, segment checkpoints with SHA-256 resume, compilation dry-run gate, frame-QC verdicts, word-timed subtitles from WhisperX JSON. |
 
@@ -140,7 +140,7 @@ claude mcp add promptforge -- uvx misevane mcp
 Already `pip install`ed? Replace `uvx misevane` with `misevane` (or `promptforge`).
 Provider keys are read from the server process's environment — add an
 `env` block (e.g. `"env": { "XAI_API_KEY": "…" }`) and never commit a real
-key. All 33 tools, Inspector debugging and registry metadata:
+key. All 37 tools, Inspector debugging and registry metadata:
 [docs/MCP.md](docs/MCP.md).
 
 ## Use it as an Agent Skill
@@ -164,7 +164,7 @@ manipulation, no voice/face cloning, no bypass of any platform rule. See
 ## Roadmap
 
 Shipped history lives in [CHANGELOG.md](CHANGELOG.md); the forward backlog
-is in [docs/ROADMAP.md](docs/ROADMAP.md). Current version: **2.9.2**.
+is in [docs/ROADMAP.md](docs/ROADMAP.md). Current version: **2.9.3**.
 
 ## Contributing
 

@@ -6,7 +6,10 @@ plus (v0.6) `preview_storyboard` and `fix_prompt`, plus (v1.3)
 `qc_storyboard`, `make_subtitles`, `make_shot_card` and `share_card`,
 plus (v1.6) `direct_voice`, and (v1.6.2) `reference_qc` and `dub_plan`
 with the engine license guard on `direct_voice`, plus (v1.9)
-`list_cases`, `get_case` and `dry_run_check`, casebook `reference`
+`list_cases`, `get_case` and `dry_run_check`, plus (v2.9.3) the
+ClipForge editing bridge `clip_plan`, `clip_render`,
+`clip_publish_pack` and `clip_batch` (optional companion, local
+subprocess, install hint when absent), casebook `reference`
 injection on the storyboard/auto/shot-card tools, panel-grid
 previews, and asset reference-chain checks on `check_assets`.
 Earlier tools are unchanged.
@@ -516,6 +519,77 @@ TOOLS = [
             "required": ["state_path"],
         },
     },
+    {
+        "name": "clip_plan",
+        "description": "Editing bridge (v2.9.3, needs the optional ClipForge companion installed): rank short-clip candidates in a long video's transcript and return the JSON plan (rank, start/end seconds, score, hook, title, caption, reasons; word-timed input snaps cuts to word boundaries). Read-only: writes nothing. Without ClipForge it returns an install hint; every other tool keeps working.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "transcript_path": {"type": "string", "description": "Local transcript file (.srt, WhisperX/Whisper .json, timestamped or plain .txt). A storyboard SRT from storyboard_srt works too."},
+                "video_path": {"type": "string", "description": "Local video file; used to find a same-name transcript when transcript_path is omitted"},
+                "top": {"type": "integer", "default": 5, "description": "How many clips to rank (1-50)"},
+                "min_seconds": {"type": "number", "default": 15},
+                "max_seconds": {"type": "number", "default": 60},
+                "min_score": {"type": "number", "default": 0}
+            },
+        },
+    },
+    {
+        "name": "clip_render",
+        "description": "Editing bridge (v2.9.3, needs ClipForge + ffmpeg): cut real short clips from a local video per the ranked plan (or a storyboard SRT passed as transcript_path), with burned captions, -14 LUFS loudnorm, cover jpgs, vertical blur/crop framing, plus clip-plan and publish pack files in out_dir. Returns JSON listing the clip files actually written; failure is reported as an error, never as success. Local files only, nothing leaves the machine.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "video_path": {"type": "string", "description": "Local source video (.mp4/.mov/.mkv/.webm/.m4v)"},
+                "transcript_path": {"type": "string", "description": "Transcript file; default: same-name .srt/.json/.txt next to the video"},
+                "out_dir": {"type": "string", "default": "clips", "description": "Output folder (created if missing, never cleaned)"},
+                "vertical": {"type": "string", "default": "blur", "enum": ["none", "crop", "blur"]},
+                "captions": {"type": "boolean", "default": True},
+                "loudnorm": {"type": "boolean", "default": True},
+                "cover": {"type": "boolean", "default": True},
+                "top": {"type": "integer", "default": 5},
+                "min_seconds": {"type": "number", "default": 15},
+                "max_seconds": {"type": "number", "default": 60},
+                "min_score": {"type": "number", "default": 0},
+            },
+            "required": ["video_path"],
+        },
+    },
+    {
+        "name": "clip_publish_pack",
+        "description": "Editing bridge (v2.9.3, needs ClipForge): write publish.md + publish.json (per-clip title, hook, caption, hashtags, description, timings) into out_dir from a transcript, without rendering video. Returns the pack paths and clip entries as JSON.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "transcript_path": {"type": "string", "description": "Local transcript file (.srt, WhisperX/Whisper .json, timestamped or plain .txt). A storyboard SRT from storyboard_srt works too."},
+                "video_path": {"type": "string", "description": "Local video file; used to find a same-name transcript when transcript_path is omitted"},
+                "top": {"type": "integer", "default": 5, "description": "How many clips to rank (1-50)"},
+                "min_seconds": {"type": "number", "default": 15},
+                "max_seconds": {"type": "number", "default": 60},
+                "min_score": {"type": "number", "default": 0},
+                "out_dir": {"type": "string", "default": "clips"},
+            },
+        },
+    },
+    {
+        "name": "clip_batch",
+        "description": "Editing bridge (v2.9.3, needs ClipForge + ffmpeg): run the full clip pipeline on every video in a folder (each needs a same-name .srt/.json/.txt transcript; finished ones are skipped unless force=true), one output subfolder per video. Returns JSON with the batch summary and every publish.json produced.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "folder": {"type": "string", "description": "Folder of source videos"},
+                "out_dir": {"type": "string", "default": "clips"},
+                "vertical": {"type": "string", "default": "blur", "enum": ["none", "crop", "blur"]},
+                "captions": {"type": "boolean", "default": True},
+                "force": {"type": "boolean", "default": False, "description": "Redo videos that already have a publish pack"},
+                "top": {"type": "integer", "default": 5},
+                "min_seconds": {"type": "number", "default": 15},
+                "max_seconds": {"type": "number", "default": 60},
+                "min_score": {"type": "number", "default": 0},
+            },
+            "required": ["folder"],
+        },
+    },
 ]
 
 # MCP tool annotations (v2.6.2): every tool declares all four hints.
@@ -531,11 +605,17 @@ TOOLS = [
 #   arguments (no file writes, no network, no randomness), so read-only,
 #   non-destructive, idempotent, closed-world.
 _PROVIDER_TOOLS = {"make_storyboard", "storyboard_srt", "preview_storyboard", "share_card"}
+# Clip bridge (v2.9.3): clip_plan only reads; clip_render / clip_publish_pack
+# / clip_batch write new files under the caller's out_dir (never delete, so
+# non-destructive) and re-running overwrites/regenerates, so not read-only
+# and not idempotent. All four stay closed-world: local subprocess only.
+_CLIP_WRITE_TOOLS = {"clip_render", "clip_publish_pack", "clip_batch"}
 for _tool in TOOLS:
     _tool["annotations"] = {
-        "readOnlyHint": True,
+        "readOnlyHint": _tool["name"] not in _CLIP_WRITE_TOOLS,
         "destructiveHint": False,
-        "idempotentHint": _tool["name"] not in _PROVIDER_TOOLS,
+        "idempotentHint": _tool["name"] not in _PROVIDER_TOOLS
+        and _tool["name"] not in _CLIP_WRITE_TOOLS,
         "openWorldHint": _tool["name"] in _PROVIDER_TOOLS,
     }
 del _tool
@@ -956,6 +1036,14 @@ def handle(req: dict) -> dict | None:
                 payload["personalities"] = list_personalities()
             text = json.dumps(payload, ensure_ascii=False, indent=2,
                               default=list)
+        elif name in ("clip_plan", "clip_render", "clip_publish_pack",
+                      "clip_batch"):
+            from .clipbridge import call_clip_tool
+
+            text, is_error = call_clip_tool(name, args)
+            result = {"content": [{"type": "text", "text": text}],
+                      "isError": is_error}
+            return {"jsonrpc": "2.0", "id": rid, "result": result}
         elif name == "resume_plan":
             from .checkpoint import CheckpointState
 

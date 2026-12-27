@@ -5,7 +5,7 @@
 **一句话进去，一套能直接拍、机器验过的生产包出来。**
 
 本地优先的 AI 视频工具箱：分镜生成器、角色定妆表、真实感与人像保脸层、
-Agent Skill 安全体检，以及 33 个工具的 MCP 服务器。没有 API key 也能全程
+Agent Skill 安全体检，以及 37 个工具的 MCP 服务器。没有 API key 也能全程
 离线工作；填上任意一家厂商的 key（Grok、OpenAI、Claude、Gemini、DeepSeek、
 OpenRouter，或任意 OpenAI 兼容接口），同一套分镜会被该厂商的模型增强。
 纯 Python 标准库，零依赖，两种模式都是。
@@ -57,7 +57,7 @@ promptforge eval                                                     # 136 条�
 | 🎥 **电影感提示词** | 五段式模型就绪提示词（Seedance / Kling / Veo / Sora / Runway），真实摄影机/镜头锚定、逐秒节拍；`lint-prompt` 用 18 项清单给任意提示词打分。方言校验按各模型公开上限精确警告，绝不静默改写。 |
 | ⏱️ **动效与代码动画** | 量化时序：四种动效人格、缓动/弹簧表、迪士尼量化 lint（v2.1）；代码动画层（v2.8）：Manim 式 rate 函数、精确落点的数字补间、编排组合子，导出 Remotion / Manim / GIF。 |
 | 🛡️ **技能安全体检** | 扫描 `SKILL.md` 里的硬编码密钥、破坏性命令、管道装脚本、提示词注入、隐藏 Unicode、未锁定下载。0–100 分、A–F 等级、SARIF 输出。**只读，永不执行被检技能。** 自检 100/100。 |
-| 🔌 **MCP 服务器** | **33 个工具**，stdio JSON-RPC，Claude Code / Cursor / VS Code 即插即用，安装片段见下，完整表见 [docs/MCP.md](docs/MCP.md)。 |
+| 🔌 **MCP 服务器** | **37 个工具**，stdio JSON-RPC，Claude Code / Cursor / VS Code 即插即用，安装片段见下，完整表见 [docs/MCP.md](docs/MCP.md)。 |
 | 🤖 **可选大模型增强** | `--provider grok\|openai\|claude\|gemini\|deepseek\|openrouter\|custom\|auto`。key 只从环境变量读、永不打印；无 key 或接口报错自动回退本地结果并明说。 |
 | ✅ **生产护栏** | 成本守卫（重抽缓冲+审批阈值）、素材授权台账、分段检查点 SHA-256 续跑、编译干跑门、帧 QC 裁决、WhisperX 词级字幕。 |
 
@@ -109,7 +109,7 @@ claude mcp add promptforge -- uvx promptforge-video mcp
 
 已 `pip install` 的把 `uvx promptforge-video` 换成 `promptforge`。厂商 key
 从服务器进程环境变量读，可加 `env` 块（如 `"env": { "XAI_API_KEY": "…" }`），
-真实 key 不要提交进仓库。33 个工具全表与调试方法见 [docs/MCP.md](docs/MCP.md)。
+真实 key 不要提交进仓库。37 个工具全表与调试方法见 [docs/MCP.md](docs/MCP.md)。
 
 ## 作为 Agent Skill 使用
 
@@ -130,7 +130,7 @@ claude mcp add promptforge -- uvx promptforge-video mcp
 ## 路线图
 
 已发布历史见 [CHANGELOG.md](CHANGELOG.md)；后续待办见
-[docs/ROADMAP.md](docs/ROADMAP.md)。当前版本：**2.8.0**。
+[docs/ROADMAP.md](docs/ROADMAP.md)。当前版本：**2.9.3**。
 
 ## 参与贡献
 

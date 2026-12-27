@@ -15,7 +15,7 @@ API key がなくても完全オフラインで動作します。いずれかの
 [![lis022892-dot/misevane MCP server](https://glama.ai/mcp/servers/lis022892-dot/misevane/badges/score.svg)](https://glama.ai/mcp/servers/lis022892-dot/misevane)
 [![M8ven Verified](https://m8ven.ai/badge/mcp/lis022892-dot-misevane-cgde4q?v=558106ff8baee0933ab019c5055f6489&variant=verified)](https://m8ven.ai/mcp/lis022892-dot-misevane)
 
-MCP 33 ツールすべてが annotations 4 項目（`readOnlyHint`/`destructiveHint`/`idempotentHint`/`openWorldHint`）を実挙動に基づいて宣言しています（v2.6.2）。
+MCP 37 ツールすべてが annotations 4 項目（`readOnlyHint`/`destructiveHint`/`idempotentHint`/`openWorldHint`）を実挙動に基づいて宣言しています（v2.6.2）。
 
 > **Forge シリーズの一部** — 絵コンテの後は、[ClipForge](https://github.com/lis022892-dot/clipforge) で長編動画を切り分けましょう。
 

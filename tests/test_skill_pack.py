@@ -71,7 +71,7 @@ def test_skill_md_follows_agent_skills_spec():
 def test_claude_plugin_manifests_parse_and_agree():
     plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
     market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
-    assert plugin["name"] == "promptforge" and plugin["version"] == __version__
+    assert plugin["name"] == "misevane" and plugin["version"] == __version__  # renamed in 2.9.2 sweep
     assert plugin["skills"] == ["./skills/promptforge"]
     assert (ROOT / "skills" / "promptforge" / "SKILL.md").is_file()
     entry = market["plugins"][0]

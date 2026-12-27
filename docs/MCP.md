@@ -83,7 +83,7 @@ npx @modelcontextprotocol/inspector promptforge mcp
 npx @modelcontextprotocol/inspector python -m promptforge.mcp_server
 ```
 
-Open the printed local URL, confirm all 33 tools appear under
+Open the printed local URL, confirm all 37 tools appear under
 *Tools*, and call `make_storyboard` with `{"idea": "a funny cat chef"}`
 as a smoke test. Request/response JSON is visible in the Inspector's
 history panel — the fastest way to see exactly what a host sends.
@@ -143,6 +143,10 @@ the README carries the matching ownership marker
 | `list_cases` | optional `genre` | Casebook technique library summaries `{id, title, genres, tags}` (v1.9) |
 | `get_case` | `case_id` (exact id or free text) | One case in full: technique dimensions, evidence, applies_when/avoid_when (v1.9) |
 | `dry_run_check` | `board_json` or `board`, optional `prompts`, `target`, `strict`, `ledger_json` | Compilation dry run verdict `{ok, findings, scores, summary, formatted}` — any error means do not generate (v1.9) |
+| `clip_plan` | `transcript_path` or `video_path`, optional `top`, `min_seconds`, `max_seconds`, `min_score` | Editing bridge (v2.9.3, needs the optional ClipForge companion): ranked short-clip plan as JSON — rank, start/end, score, hook, title, caption, reasons. Read-only |
+| `clip_render` | `video_path`, optional `transcript_path`, `out_dir`, `vertical`, `captions`, `loudnorm`, `cover`, plan flags | Editing bridge (v2.9.3, ClipForge + ffmpeg): real short clips cut per the plan with burned captions, -14 LUFS, cover jpgs, vertical blur/crop, publish pack; returns the files actually written |
+| `clip_publish_pack` | `transcript_path` or `video_path`, optional `out_dir`, plan flags | Editing bridge (v2.9.3, ClipForge): `publish.md` + `publish.json` (title/hook/caption/hashtags/timings) without rendering |
+| `clip_batch` | `folder`, optional `out_dir`, `vertical`, `captions`, `force`, plan flags | Editing bridge (v2.9.3, ClipForge + ffmpeg): full clip pipeline on every video in a folder, resumable; returns summary + every publish pack |
 
 ## Protocol notes
 

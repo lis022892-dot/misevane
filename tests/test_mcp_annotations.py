@@ -1,4 +1,5 @@
-"""MCP tool annotations (v2.6.2): all 33 tools declare the four hints
+"""MCP tool annotations (v2.6.2, clip bridge v2.9.3): all 37 tools
+declare the four hints
 (readOnlyHint / destructiveHint / idempotentHint / openWorldHint) with
 boolean values matching each tool's real behaviour. The OpenAI MCP
 directory rejects tools missing any hint; M8ven Trust Index flagged
@@ -10,10 +11,14 @@ from promptforge.mcp_server import TOOLS, handle
 HINTS = ("readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint")
 # Tools that can call an external LLM provider API (provider != "local").
 PROVIDER_TOOLS = {"make_storyboard", "storyboard_srt", "preview_storyboard", "share_card"}
+# Clip bridge tools that write new files under the caller's out_dir
+# (v2.9.3): not read-only, not idempotent, still non-destructive and
+# closed-world (local ClipForge subprocess only). clip_plan only reads.
+CLIP_WRITE_TOOLS = {"clip_render", "clip_publish_pack", "clip_batch"}
 
 
-def test_tool_count_is_33():
-    assert len(TOOLS) == 33
+def test_tool_count_is_37():
+    assert len(TOOLS) == 37  # 33 + v2.9.3 clip bridge x4
 
 
 def test_every_tool_has_all_four_boolean_hints():
@@ -25,12 +30,14 @@ def test_every_tool_has_all_four_boolean_hints():
             assert isinstance(ann[hint], bool), (tool["name"], hint, ann[hint])
 
 
-def test_no_tool_is_destructive_or_writing():
-    # No MCP tool writes files or modifies the environment; generation
-    # and checks return text/JSON only.
+def test_no_tool_is_destructive():
+    # Nothing deletes or overwrites inputs. Only the clip bridge write
+    # tools create files (under the caller's out_dir); every other tool
+    # returns text/JSON only.
     for tool in TOOLS:
-        assert tool["annotations"]["readOnlyHint"] is True, tool["name"]
         assert tool["annotations"]["destructiveHint"] is False, tool["name"]
+        expect_read_only = tool["name"] not in CLIP_WRITE_TOOLS
+        assert tool["annotations"]["readOnlyHint"] is expect_read_only, tool["name"]
 
 
 def test_provider_tools_are_open_world_and_not_idempotent():
@@ -38,6 +45,11 @@ def test_provider_tools_are_open_world_and_not_idempotent():
         ann = tool["annotations"]
         if tool["name"] in PROVIDER_TOOLS:
             assert ann["openWorldHint"] is True, tool["name"]
+            assert ann["idempotentHint"] is False, tool["name"]
+        elif tool["name"] in CLIP_WRITE_TOOLS:
+            # Local subprocess writing new files: closed world, but a
+            # re-run regenerates output, so not idempotent.
+            assert ann["openWorldHint"] is False, tool["name"]
             assert ann["idempotentHint"] is False, tool["name"]
         else:
             # Pure local computation / local file reads: closed world,

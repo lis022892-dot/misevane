@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.9.3 — 2026-12-27
+
+- **ClipForge editing bridge**: four new MCP tools (33 → 37) —
+  `clip_plan` (ranked short-clip plan JSON from a transcript or a
+  storyboard SRT), `clip_render` (real clips cut with burned captions,
+  -14 LUFS loudnorm, cover jpgs, vertical blur/crop framing),
+  `clip_publish_pack` (publish.md + publish.json), `clip_batch`
+  (resumable whole-folder pipeline). Misevane stays zero-dependency:
+  the tools orchestrate the optional ClipForge companion as a local
+  subprocess (argv only, no shell, paths validated, nothing leaves the
+  machine) and return a clear install hint when it is absent; every
+  other tool keeps working offline. Annotations follow real behaviour:
+  `clip_plan` read-only/idempotent, the three writers non-read-only,
+  non-idempotent, still non-destructive and closed-world.
 ## 2.9.2 — 2026-12-27
 
 - Full rename sweep: marketplace/plugin name `misevane` (`/plugin install misevane@misevane`), MCP serverInfo and SARIF driver name `misevane`, glama/m8ven badge links and README.zh/ja repo links point at the new name. The `promptforge` CLI alias stays.
