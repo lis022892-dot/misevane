@@ -27,11 +27,11 @@ def test_server_json_matches_official_schema_constraints():
     assert data["$schema"].startswith("https://static.modelcontextprotocol.io/schemas/")
     # name: reverse-DNS, exactly one slash
     assert re.fullmatch(r"[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+", data["name"])
-    assert data["name"] == "io.github.lis022892-dot/promptforge"
+    assert data["name"] == "io.github.lis022892-dot/misevane"
     assert 1 <= len(data["description"]) <= 100  # registry hard cap
     assert data["version"] == __version__
     assert data["repository"] == {
-        "url": "https://github.com/lis022892-dot/promptforge-ai", "source": "github"}
+        "url": "https://github.com/lis022892-dot/misevane", "source": "github"}
     pkg = data["packages"][0]
     assert pkg["registryType"] == "pypi" and pkg["identifier"] == "misevane"
     assert pkg["version"] == __version__ and pkg["transport"] == {"type": "stdio"}

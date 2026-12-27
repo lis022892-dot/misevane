@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.9.1 — 2026-12-27
+
+- **MCP Registry rename**: the registry entry moves from
+  `io.github.lis022892-dot/promptforge` to
+  `io.github.lis022892-dot/misevane` to match the renamed repo and
+  PyPI package. `server.json` name/repository/website URLs and the
+  README `mcp-name` ownership marker updated accordingly; no
+  functional changes.
+
 ## 2.9.0 — 2026-12-25
 
 - **Renamed: PromptForge AI → Misevane** (from mise-en-scène, staging

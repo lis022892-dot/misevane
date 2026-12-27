@@ -1,6 +1,6 @@
 # PromptForge AI 🔨
 
-<!-- mcp-name: io.github.lis022892-dot/promptforge -->
+<!-- mcp-name: io.github.lis022892-dot/misevane -->
 
 **ローカルファーストの AI 動画ツールキット：絵コンテ（ストーリーボード）生成、キャラクター一貫性シート、Agent Skill 安全性チェッカー、そして MCP サーバー — 任意でマルチプロバイダー LLM 強化（Grok、OpenAI、Claude、Gemini、DeepSeek、OpenRouter、または自前の OpenAI 互換エンドポイント）に対応しました。**
 API key がなくても完全オフラインで動作します。いずれかのプロバイダーの API key を追加すると、同じ絵コンテをそのプロバイダーのモデルで強化できます。どちらの場合も純粋な Python 標準ライブラリのみで、依存関係はゼロです。

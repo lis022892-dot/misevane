@@ -4,7 +4,7 @@
 
 *Formerly PromptForge AI — renamed 2026-12-25. `pip install misevane`; the `promptforge` command still works.*
 
-<!-- mcp-name: io.github.lis022892-dot/promptforge -->
+<!-- mcp-name: io.github.lis022892-dot/misevane -->
 
 **One line in. A shootable, machine-checked production package out.**
 
@@ -20,7 +20,7 @@ that model. Pure Python standard library, zero dependencies either way.
 
 **English** | [中文版](README.zh.md)
 
-![CI](https://github.com/lis022892-dot/promptforge-ai/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/lis022892-dot/misevane/actions/workflows/ci.yml/badge.svg)
 [![PyPI](https://img.shields.io/pypi/v/misevane)](https://pypi.org/project/misevane/)
 [![Python](https://img.shields.io/pypi/pyversions/misevane)](https://pypi.org/project/misevane/)
 [![lis022892-dot/promptforge-ai MCP server](https://glama.ai/mcp/servers/lis022892-dot/promptforge-ai/badges/score.svg)](https://glama.ai/mcp/servers/lis022892-dot/promptforge-ai)
@@ -146,7 +146,7 @@ key. All 33 tools, Inspector debugging and registry metadata:
 ## Use it as an Agent Skill
 
 ```bash
-/plugin marketplace add lis022892-dot/promptforge-ai   # in Claude Code
+/plugin marketplace add lis022892-dot/misevane   # in Claude Code
 /plugin install promptforge@promptforge-ai
 ```
 
@@ -164,7 +164,7 @@ manipulation, no voice/face cloning, no bypass of any platform rule. See
 ## Roadmap
 
 Shipped history lives in [CHANGELOG.md](CHANGELOG.md); the forward backlog
-is in [docs/ROADMAP.md](docs/ROADMAP.md). Current version: **2.9.0**.
+is in [docs/ROADMAP.md](docs/ROADMAP.md). Current version: **2.9.1**.
 
 ## Contributing
 

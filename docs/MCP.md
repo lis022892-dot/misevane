@@ -93,17 +93,18 @@ history panel — the fastest way to see exactly what a host sends.
 The repository root carries a `server.json` written against the
 official MCP Registry schema
 (`https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json`):
-name `io.github.lis022892-dot/promptforge`, a PyPI package entry
-(`promptforge-video`, `uvx`, stdio, `mcp` argument) and the optional
+name `io.github.lis022892-dot/misevane`, a PyPI package entry
+(`misevane`, `uvx`, stdio, `mcp` argument) and the optional
 provider key variables, all marked secret. Its shape is pinned by
 `tests/test_skill_pack.py`, and it passes the official tool's local
 check (`mcp-publisher validate` → "server.json is valid").
 
-**Submission status: published.** The server is live in the official MCP
-Registry as `io.github.lis022892-dot/promptforge` (v2.8.0, synced
-2026-12-18); the README carries the registry's ownership marker
-(`mcp-name: io.github.lis022892-dot/promptforge`). The registry entry is
-re-synced on a three-day cadence when a release moves ahead of it.
+**Submission status: rename pending release.** The server was live in
+the official MCP Registry as `io.github.lis022892-dot/promptforge` (v2.8.0, synced
+2026-12-18). From 2.9.1 the registry name is `io.github.lis022892-dot/misevane`;
+the README carries the matching ownership marker
+(`mcp-name: io.github.lis022892-dot/misevane`), and the new entry is published with
+`mcp-publisher` once the 2.9.1 package is on PyPI.
 
 ## Tools
 

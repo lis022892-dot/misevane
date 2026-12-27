@@ -36,9 +36,9 @@ done from CI or by a contributor:
 
    | Field | Value |
    |---|---|
-   | PyPI project name | `promptforge-video` |
+   | PyPI project name | `misevane` |
    | Owner | `lis022892-dot` |
-   | Repository name | `promptforge-ai` |
+   | Repository name | `misevane` |
    | Workflow name | `publish.yml` |
    | Environment name | `pypi` |
 
