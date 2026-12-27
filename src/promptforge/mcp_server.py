@@ -544,7 +544,7 @@ del _tool
 def handle(req: dict) -> dict | None:
     method, rid = req.get("method"), req.get("id")
     if method == "initialize":
-        result = {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "promptforge-ai", "version": __version__}}
+        result = {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "misevane", "version": __version__}}
     elif method == "tools/list":
         result = {"tools": TOOLS}
     elif method == "tools/call":

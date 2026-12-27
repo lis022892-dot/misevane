@@ -23,8 +23,8 @@ that model. Pure Python standard library, zero dependencies either way.
 ![CI](https://github.com/lis022892-dot/misevane/actions/workflows/ci.yml/badge.svg)
 [![PyPI](https://img.shields.io/pypi/v/misevane)](https://pypi.org/project/misevane/)
 [![Python](https://img.shields.io/pypi/pyversions/misevane)](https://pypi.org/project/misevane/)
-[![lis022892-dot/promptforge-ai MCP server](https://glama.ai/mcp/servers/lis022892-dot/promptforge-ai/badges/score.svg)](https://glama.ai/mcp/servers/lis022892-dot/promptforge-ai)
-[![M8ven Verified](https://m8ven.ai/badge/mcp/lis022892-dot-promptforge-ai-cgde4q?v=558106ff8baee0933ab019c5055f6489&variant=verified)](https://m8ven.ai/mcp/lis022892-dot/promptforge-ai)
+[![lis022892-dot/misevane MCP server](https://glama.ai/mcp/servers/lis022892-dot/misevane/badges/score.svg)](https://glama.ai/mcp/servers/lis022892-dot/misevane)
+[![M8ven Verified](https://m8ven.ai/badge/mcp/lis022892-dot-misevane-cgde4q?v=558106ff8baee0933ab019c5055f6489&variant=verified)](https://m8ven.ai/mcp/lis022892-dot-misevane)
 
 > **Part of the Forge series** — after storyboarding, slice the long video
 > with [ClipForge](https://github.com/lis022892-dot/clipforge).
@@ -147,7 +147,7 @@ key. All 33 tools, Inspector debugging and registry metadata:
 
 ```bash
 /plugin marketplace add lis022892-dot/misevane   # in Claude Code
-/plugin install promptforge@promptforge-ai
+/plugin install misevane@misevane
 ```
 
 …or copy `skills/promptforge/` into your host's skills directory. The skill
@@ -164,7 +164,7 @@ manipulation, no voice/face cloning, no bypass of any platform rule. See
 ## Roadmap
 
 Shipped history lives in [CHANGELOG.md](CHANGELOG.md); the forward backlog
-is in [docs/ROADMAP.md](docs/ROADMAP.md). Current version: **2.9.1**.
+is in [docs/ROADMAP.md](docs/ROADMAP.md). Current version: **2.9.2**.
 
 ## Contributing
 

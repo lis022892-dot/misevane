@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.9.2 — 2026-12-27
+
+- Full rename sweep: marketplace/plugin name `misevane` (`/plugin install misevane@misevane`), MCP serverInfo and SARIF driver name `misevane`, glama/m8ven badge links and README.zh/ja repo links point at the new name. The `promptforge` CLI alias stays.
+
 ## 2.9.1 — 2026-12-27
 
 - **MCP Registry rename**: the registry entry moves from

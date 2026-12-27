@@ -12,10 +12,10 @@ OpenRouter，或任意 OpenAI 兼容接口），同一套分镜会被该厂商�
 
 [English](README.md) | **中文版**
 
-![CI](https://github.com/lis022892-dot/promptforge-ai/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/lis022892-dot/misevane/actions/workflows/ci.yml/badge.svg)
 [![PyPI](https://img.shields.io/pypi/v/promptforge-video)](https://pypi.org/project/promptforge-video/)
 [![Python](https://img.shields.io/pypi/pyversions/promptforge-video)](https://pypi.org/project/promptforge-video/)
-[![M8ven Verified](https://m8ven.ai/badge/mcp/lis022892-dot-promptforge-ai-cgde4q?v=558106ff8baee0933ab019c5055f6489&variant=verified)](https://m8ven.ai/mcp/lis022892-dot/promptforge-ai)
+[![M8ven Verified](https://m8ven.ai/badge/mcp/lis022892-dot-misevane-cgde4q?v=558106ff8baee0933ab019c5055f6489&variant=verified)](https://m8ven.ai/mcp/lis022892-dot-misevane)
 
 > **Forge 系列** —— 分镜做完之后，用 [ClipForge](https://github.com/lis022892-dot/clipforge) 把长视频切片。
 
@@ -114,8 +114,8 @@ claude mcp add promptforge -- uvx promptforge-video mcp
 ## 作为 Agent Skill 使用
 
 ```bash
-/plugin marketplace add lis022892-dot/promptforge-ai   # 在 Claude Code 里
-/plugin install promptforge@promptforge-ai
+/plugin marketplace add lis022892-dot/misevane   # 在 Claude Code 里
+/plugin install misevane@misevane
 ```
 
 或把 `skills/promptforge/` 复制到宿主的技能目录。技能会教 agent 上面全部

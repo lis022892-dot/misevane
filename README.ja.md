@@ -9,11 +9,11 @@ API key がなくても完全オフラインで動作します。いずれかの
 
 [English](README.md) | [中文版](README.zh.md) | **日本語版**
 
-![CI](https://github.com/lis022892-dot/promptforge-ai/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/lis022892-dot/misevane/actions/workflows/ci.yml/badge.svg)
 [![PyPI](https://img.shields.io/pypi/v/promptforge-video)](https://pypi.org/project/promptforge-video/)
 [![Python](https://img.shields.io/pypi/pyversions/promptforge-video)](https://pypi.org/project/promptforge-video/)
-[![lis022892-dot/promptforge-ai MCP server](https://glama.ai/mcp/servers/lis022892-dot/promptforge-ai/badges/score.svg)](https://glama.ai/mcp/servers/lis022892-dot/promptforge-ai)
-[![M8ven Verified](https://m8ven.ai/badge/mcp/lis022892-dot-promptforge-ai-cgde4q?v=558106ff8baee0933ab019c5055f6489&variant=verified)](https://m8ven.ai/mcp/lis022892-dot/promptforge-ai)
+[![lis022892-dot/misevane MCP server](https://glama.ai/mcp/servers/lis022892-dot/misevane/badges/score.svg)](https://glama.ai/mcp/servers/lis022892-dot/misevane)
+[![M8ven Verified](https://m8ven.ai/badge/mcp/lis022892-dot-misevane-cgde4q?v=558106ff8baee0933ab019c5055f6489&variant=verified)](https://m8ven.ai/mcp/lis022892-dot-misevane)
 
 MCP 33 ツールすべてが annotations 4 項目（`readOnlyHint`/`destructiveHint`/`idempotentHint`/`openWorldHint`）を実挙動に基づいて宣言しています（v2.6.2）。
 
@@ -51,7 +51,7 @@ promptforge auto "a boy rides a bicycle carrying a girl along the sea in Japan"
 
 **[▶ ブラウザで PromptForge Studio を試す](https://lis022892-dot.github.io/promptforge-studio/)** — PromptForge のプロンプト磨きの半分を無料 Web ツールにしたものです。トラックとターゲットモデル（Seedance / Kling / Veo / Sora）を選び、大まかなアイデアを入力すると、18 項目のビフォー/アフターチェックリスト付きで撮影可能な五段階プロンプトが得られます。ブラウザ内で 100% ローカルに動作し、key もアップロードも不要です。
 
-**[▶ デモ動画を見る（52s、1280×720）](https://github.com/lis022892-dot/promptforge-ai/blob/main/docs/demo/promptforge-demo.mp4)** — 実際の CLI の実実行で、完全オフライン、API key なし、モックなしです。動画内の出力のすべての行は、実際の実行でツールが印刷したものです：
+**[▶ デモ動画を見る（52s、1280×720）](https://github.com/lis022892-dot/misevane/blob/main/docs/demo/promptforge-demo.mp4)** — 実際の CLI の実実行で、完全オフライン、API key なし、モックなしです。動画内の出力のすべての行は、実際の実行でツールが印刷したものです：
 
 | 時刻 | 何が起きるか |
 |---|---|
@@ -304,8 +304,8 @@ Skill チェック：スコア：100/100（grade A）— OK
 ## Agent Skill として使う
 
 ```bash
-/plugin marketplace add lis022892-dot/promptforge-ai   # Claude Code 内で
-/plugin install promptforge@promptforge-ai
+/plugin marketplace add lis022892-dot/misevane   # Claude Code 内で
+/plugin install misevane@misevane
 ```
 
 …または `skills/promptforge/` をホストの skills ディレクトリにコピーしてください。この

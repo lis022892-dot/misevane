@@ -101,10 +101,10 @@ check (`mcp-publisher validate` → "server.json is valid").
 
 **Submission status: rename pending release.** The server was live in
 the official MCP Registry as `io.github.lis022892-dot/promptforge` (v2.8.0, synced
-2026-12-18). From 2.9.1 the registry name is `io.github.lis022892-dot/misevane`;
+2026-12-18). From 2.9.2 the registry name is `io.github.lis022892-dot/misevane`;
 the README carries the matching ownership marker
 (`mcp-name: io.github.lis022892-dot/misevane`), and the new entry is published with
-`mcp-publisher` once the 2.9.1 package is on PyPI.
+`mcp-publisher` once the 2.9.2 package is on PyPI.
 
 ## Tools
 
