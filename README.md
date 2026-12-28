@@ -25,6 +25,7 @@ that model. Pure Python standard library, zero dependencies either way.
 [![Python](https://img.shields.io/pypi/pyversions/misevane)](https://pypi.org/project/misevane/)
 [![lis022892-dot/misevane MCP server](https://glama.ai/mcp/servers/lis022892-dot/misevane/badges/score.svg)](https://glama.ai/mcp/servers/lis022892-dot/misevane)
 [![M8ven Verified](https://m8ven.ai/badge/mcp/lis022892-dot-misevane-cgde4q?v=558106ff8baee0933ab019c5055f6489&variant=verified)](https://m8ven.ai/mcp/lis022892-dot-misevane)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/lis022892-dot/misevane)
 
 > **Part of the Forge series** — after storyboarding, slice the long video
 > with [ClipForge](https://github.com/lis022892-dot/clipforge).
