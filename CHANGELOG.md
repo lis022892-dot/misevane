@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.10.0 — 2026-12-29
+
+- **MiseAtlas reference bridge**: three new MCP tools (37 → 40) —
+  `atlas_search` (kind/keyword/type/season over the live public
+  gallery index at promptforge.kdns.fr/own/, cached in-process 1 h,
+  jsDelivr mirrors as fallback, clear error when unreachable),
+  `atlas_random_recipe` （随机一组： portrait + costume + pose + 1–2
+  accessories with ready zh/en prompts), and `atlas_build_prompt`
+  (compose-station three-reference prompt from named entries or a
+  random fill, gallery Remix options included). No gallery data or
+  images are copied into the package; annotations mark the three
+  read-only, non-destructive, open-world, not idempotent.
+
 ## 2.9.3 — 2026-12-27
 
 - **ClipForge editing bridge**: four new MCP tools (33 → 37) —

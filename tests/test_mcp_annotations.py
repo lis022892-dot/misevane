@@ -1,4 +1,5 @@
-"""MCP tool annotations (v2.6.2, clip bridge v2.9.3): all 37 tools
+"""MCP tool annotations (v2.6.2, clip bridge v2.9.3, MiseAtlas
+bridge): all 40 tools
 declare the four hints
 (readOnlyHint / destructiveHint / idempotentHint / openWorldHint) with
 boolean values matching each tool's real behaviour. The OpenAI MCP
@@ -15,10 +16,13 @@ PROVIDER_TOOLS = {"make_storyboard", "storyboard_srt", "preview_storyboard", "sh
 # (v2.9.3): not read-only, not idempotent, still non-destructive and
 # closed-world (local ClipForge subprocess only). clip_plan only reads.
 CLIP_WRITE_TOOLS = {"clip_render", "clip_publish_pack", "clip_batch"}
+# MiseAtlas bridge tools fetch the public gallery index live:
+# open-world, read-only, results track the gallery (not idempotent).
+ATLAS_TOOLS = {"atlas_search", "atlas_random_recipe", "atlas_build_prompt"}
 
 
-def test_tool_count_is_37():
-    assert len(TOOLS) == 37  # 33 + v2.9.3 clip bridge x4
+def test_tool_count_is_40():
+    assert len(TOOLS) == 40  # 37 + MiseAtlas bridge x3
 
 
 def test_every_tool_has_all_four_boolean_hints():
@@ -44,6 +48,9 @@ def test_provider_tools_are_open_world_and_not_idempotent():
     for tool in TOOLS:
         ann = tool["annotations"]
         if tool["name"] in PROVIDER_TOOLS:
+            assert ann["openWorldHint"] is True, tool["name"]
+            assert ann["idempotentHint"] is False, tool["name"]
+        elif tool["name"] in ATLAS_TOOLS:
             assert ann["openWorldHint"] is True, tool["name"]
             assert ann["idempotentHint"] is False, tool["name"]
         elif tool["name"] in CLIP_WRITE_TOOLS:

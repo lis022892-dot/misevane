@@ -23,7 +23,7 @@ SELFIE_IDEA = (
 
 
 def test_version_is_260():
-    assert __version__ == "2.9.3"
+    assert __version__ == "2.10.0"
 
 
 # ------------------------------------------------------------ timeline
@@ -289,7 +289,7 @@ def test_mcp_shot_spec_tool():
     from promptforge.mcp_server import TOOLS, handle
     names = [t["name"] for t in TOOLS]
     assert "shot_spec" in names
-    assert len(names) == 37  # 33 + v2.9.3 clip bridge x4
+    assert len(names) == 40  # 37 + MiseAtlas bridge x3
     resp = handle({"method": "tools/call", "id": 1,
                    "params": {"name": "shot_spec",
                               "arguments": {

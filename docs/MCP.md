@@ -83,7 +83,7 @@ npx @modelcontextprotocol/inspector promptforge mcp
 npx @modelcontextprotocol/inspector python -m promptforge.mcp_server
 ```
 
-Open the printed local URL, confirm all 37 tools appear under
+Open the printed local URL, confirm all 40 tools appear under
 *Tools*, and call `make_storyboard` with `{"idea": "a funny cat chef"}`
 as a smoke test. Request/response JSON is visible in the Inspector's
 history panel — the fastest way to see exactly what a host sends.
@@ -147,13 +147,24 @@ the README carries the matching ownership marker
 | `clip_render` | `video_path`, optional `transcript_path`, `out_dir`, `vertical`, `captions`, `loudnorm`, `cover`, plan flags | Editing bridge (v2.9.3, ClipForge + ffmpeg): real short clips cut per the plan with burned captions, -14 LUFS, cover jpgs, vertical blur/crop, publish pack; returns the files actually written |
 | `clip_publish_pack` | `transcript_path` or `video_path`, optional `out_dir`, plan flags | Editing bridge (v2.9.3, ClipForge): `publish.md` + `publish.json` (title/hook/caption/hashtags/timings) without rendering |
 | `clip_batch` | `folder`, optional `out_dir`, `vertical`, `captions`, `force`, plan flags | Editing bridge (v2.9.3, ClipForge + ffmpeg): full clip pipeline on every video in a folder, resumable; returns summary + every publish pack |
+| `atlas_search` | optional `kind` (`pose`/`costume`/`portrait`/`accessory`), `query`, `type`, `season`, `limit` | MiseAtlas reference gallery search over the live public index (`data/meta.json`, cached 1 h in-process, jsDelivr mirrors as fallback): matched count + items with name/kind/type/season and a gallery `?q=` search link per card. Unreachable gallery = clear error, never invented entries |
+| `atlas_random_recipe` | optional `seed`, `season`, `accessory_count` (1–2) | Random MiseAtlas combination （随机一组）: portrait + costume + pose + 1–2 accessories, descriptive card names preferred, plus ready `prompt_zh`/`prompt_en` |
+| `atlas_build_prompt` | optional `portrait`, `costume`, `pose`, `accessories[]` (entry names), `random`, `seed`, `season`, `remix` (`camera`/`light`/`aspect`/`style`) | Compose-station three-reference prompt in Chinese + English, same wording as the gallery's `buildPrompt`; named slots resolve exact-or-unique-substring, `random` fills the rest, Remix light replaces the default daylight |
 
 ## Protocol notes
 
 - Implements `initialize`, `tools/list`, `tools/call`; notifications are accepted and ignored.
 - Bad input returns a JSON-RPC error object; the server stays alive.
 - No file writes. `check_skill` only reads the folder it is given.
-- Network access happens *only* when a caller passes a non-local `"provider"`
+- The three `atlas_*` tools fetch the public MiseAtlas gallery index
+  (`https://promptforge.kdns.fr/own/data/meta.json`, ~300 KB) on first
+  use and cache it in-process for 1 h, falling back to the gallery's
+  jsDelivr mirrors; set `MISEVANE_ATLAS_BASE_URL` to point them at a
+  mirror instead. No gallery data or images are copied into the
+  package, and an unreachable gallery returns an error rather than
+  invented entries. Their annotations say so: read-only,
+  non-destructive, open-world, not idempotent.
+- Other network access happens *only* when a caller passes a non-local `"provider"`
   to `make_storyboard` / `storyboard_srt` / `preview_storyboard` — one of `grok`, `openai`, `claude`,
   `gemini`, `deepseek`, `openrouter`, `custom`, or `auto` (first configured
   key wins; priority grok → openai → claude → gemini → deepseek → openrouter

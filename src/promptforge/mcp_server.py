@@ -9,7 +9,10 @@ with the engine license guard on `direct_voice`, plus (v1.9)
 `list_cases`, `get_case` and `dry_run_check`, plus (v2.9.3) the
 ClipForge editing bridge `clip_plan`, `clip_render`,
 `clip_publish_pack` and `clip_batch` (optional companion, local
-subprocess, install hint when absent), casebook `reference`
+subprocess, install hint when absent), plus the MiseAtlas reference
+bridge `atlas_search`, `atlas_random_recipe` and `atlas_build_prompt`
+(pose/costume/portrait/accessory cards fetched live from the public
+gallery index, nothing copied into the package), casebook `reference`
 injection on the storyboard/auto/shot-card tools, panel-grid
 previews, and asset reference-chain checks on `check_assets`.
 Earlier tools are unchanged.
@@ -590,6 +593,49 @@ TOOLS = [
             "required": ["folder"],
         },
     },
+    {
+        "name": "atlas_search",
+        "description": "Search the MiseAtlas reference gallery (pose/costume/portrait/accessory cards at https://promptforge.kdns.fr/own/) by kind, keyword, type and season. The gallery index (data/meta.json) is fetched live and cached in-process for 1 h; nothing is copied into the package, and an unreachable gallery returns a clear error instead of invented entries. Keyword matches name/type/src substrings (same as the gallery search box); season matches that season plus 通用 cards. Returns JSON {gallery, index_total, matched, returned, items[{name, kind, kind_zh, type, season, src, url}]} where url is the gallery search link for that card.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "kind": {"type": "string", "enum": ["pose", "costume", "portrait", "accessory", "all"], "description": "Card kind （姿势/服装/人像/饰品 also accepted); omit or all for every kind"},
+                "query": {"type": "string", "description": "Keyword substring matched against name/type/src, e.g. 风衣"},
+                "type": {"type": "string", "description": "Type/style filter, e.g. 韩系 (costume), 长直发 (portrait), 动态 (pose), 耳环 (accessory)"},
+                "season": {"type": "string", "enum": ["春", "夏", "秋", "冬", "通用"], "description": "Season filter; 通用 cards match any season"},
+                "limit": {"type": "integer", "default": 20, "description": "Max items returned (1-100); matched always reports the full count"},
+            },
+        },
+    },
+    {
+        "name": "atlas_random_recipe",
+        "description": "Draw a random MiseAtlas combination — one portrait + one costume + one pose + 1-2 accessories, the gallery compose station's 随机一组 — from the live gallery index (fetched and cached like atlas_search; clear error when unreachable). Descriptively named cards are preferred over auto-numbered batch cards （人像 F33 / 姿势 P01) so the prompt names something visual. Returns JSON with the four slots (name/kind/type/season/gallery url) plus ready-to-paste prompt_zh and prompt_en.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "seed": {"type": "integer", "description": "Optional seed for a reproducible draw"},
+                "season": {"type": "string", "enum": ["春", "夏", "秋", "冬", "通用"], "description": "Restrict the draw to this season (plus 通用 cards)"},
+                "accessory_count": {"type": "integer", "default": 2, "enum": [1, 2], "description": "How many accessories to draw (1-2)"},
+            },
+        },
+    },
+    {
+        "name": "atlas_build_prompt",
+        "description": "Assemble the MiseAtlas compose-station three-reference prompt (Chinese + English, same wording as the gallery's buildPrompt) from named portrait/costume/pose/accessory entries — exact names, or unique substrings; ambiguous or unknown names error with guidance. With random=true, unnamed slots are filled from a random draw (optional seed/season); without it they use the gallery's generic wording. Optional remix {camera, light, aspect, style} takes the gallery Remix option values (English phrases; a light value replaces the default creamy daylight). Entries are resolved against the live gallery index. Returns JSON {portrait, costume, pose, accessories, prompt_zh, prompt_en}.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "portrait": {"type": "string", "description": "Portrait entry name （人像）, e.g. 中国·齐刘海长直发"},
+                "costume": {"type": "string", "description": "Costume entry name （服装）, e.g. 象牙白针织+牛仔裙+风衣"},
+                "pose": {"type": "string", "description": "Pose entry name （姿势）, e.g. 坐姿弹古筝拨弦"},
+                "accessories": {"type": "array", "items": {"type": "string"}, "description": "Accessory entry names （饰品）"},
+                "random": {"type": "boolean", "default": False, "description": "Fill unnamed slots from a random draw"},
+                "seed": {"type": "integer", "description": "Seed for the random fill (with random=true)"},
+                "season": {"type": "string", "enum": ["春", "夏", "秋", "冬", "通用"], "description": "Season for the random fill (plus 通用 cards)"},
+                "remix": {"type": "object", "description": "Gallery Remix options: {camera, light, aspect, style} English option phrases, e.g. {\"camera\": \"slow push-in dolly shot\", \"light\": \"warm golden-hour light\", \"aspect\": \"vertical 9:16 aspect ratio\", \"style\": \"cinematic film look, shallow depth of field\"}", "properties": {"camera": {"type": "string"}, "light": {"type": "string"}, "aspect": {"type": "string"}, "style": {"type": "string"}}},
+            },
+        },
+    },
 ]
 
 # MCP tool annotations (v2.6.2): every tool declares all four hints.
@@ -610,13 +656,20 @@ _PROVIDER_TOOLS = {"make_storyboard", "storyboard_srt", "preview_storyboard", "s
 # non-destructive) and re-running overwrites/regenerates, so not read-only
 # and not idempotent. All four stay closed-world: local subprocess only.
 _CLIP_WRITE_TOOLS = {"clip_render", "clip_publish_pack", "clip_batch"}
+# MiseAtlas bridge: the three atlas tools fetch the public gallery index
+# over the network, so open-world; they write nothing (read-only,
+# non-destructive) but results track the live gallery (and random draws
+# vary), so not idempotent.
+_ATLAS_TOOLS = {"atlas_search", "atlas_random_recipe", "atlas_build_prompt"}
 for _tool in TOOLS:
     _tool["annotations"] = {
         "readOnlyHint": _tool["name"] not in _CLIP_WRITE_TOOLS,
         "destructiveHint": False,
         "idempotentHint": _tool["name"] not in _PROVIDER_TOOLS
-        and _tool["name"] not in _CLIP_WRITE_TOOLS,
-        "openWorldHint": _tool["name"] in _PROVIDER_TOOLS,
+        and _tool["name"] not in _CLIP_WRITE_TOOLS
+        and _tool["name"] not in _ATLAS_TOOLS,
+        "openWorldHint": _tool["name"] in _PROVIDER_TOOLS
+        or _tool["name"] in _ATLAS_TOOLS,
     }
 del _tool
 
@@ -1044,6 +1097,29 @@ def handle(req: dict) -> dict | None:
             result = {"content": [{"type": "text", "text": text}],
                       "isError": is_error}
             return {"jsonrpc": "2.0", "id": rid, "result": result}
+        elif name in ("atlas_search", "atlas_random_recipe",
+                      "atlas_build_prompt"):
+            from .atlas import (atlas_build_prompt, atlas_random_recipe,
+                                atlas_search)
+
+            if name == "atlas_search":
+                payload = atlas_search(
+                    kind=args.get("kind"), query=args.get("query", ""),
+                    type=args.get("type"), season=args.get("season"),
+                    limit=args.get("limit", 20))
+            elif name == "atlas_random_recipe":
+                payload = atlas_random_recipe(
+                    seed=args.get("seed"), season=args.get("season"),
+                    accessory_count=args.get("accessory_count", 2))
+            else:
+                payload = atlas_build_prompt(
+                    portrait=args.get("portrait"),
+                    costume=args.get("costume"), pose=args.get("pose"),
+                    accessories=args.get("accessories"),
+                    random_recipe=bool(args.get("random")),
+                    seed=args.get("seed"), season=args.get("season"),
+                    remix=args.get("remix"))
+            text = json.dumps(payload, ensure_ascii=False, indent=2)
         elif name == "resume_plan":
             from .checkpoint import CheckpointState
 

@@ -29,7 +29,7 @@ def _tool(name):
 def test_clip_tools_registered():
     names = [t["name"] for t in TOOLS]
     assert CLIP_NAMES <= set(names)
-    assert len(names) == 37  # 33 + 4 clip bridge tools (v2.9.3)
+    assert len(names) == 40  # 37 + 3 MiseAtlas bridge tools
 
 
 def test_clip_annotations_match_behaviour():

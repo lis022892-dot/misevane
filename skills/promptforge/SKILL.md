@@ -3,7 +3,7 @@ name: promptforge
 description: Builds AI short-video storyboards, five-stage cinematic prompts, compositor shot-card prompts, character consistency sheets and HTML preview/share-card pages from one-line ideas, validates prompts against Seedance/Kling model limits, and safety-checks other Agent Skills before installation. Use when the user wants a video storyboard or shot list, a film-grade video prompt, a shot that must look photographed not rendered, a prompt scored or fixed, a character sheet, or a safety report on a skill folder.
 license: MIT
 metadata:
-  version: 2.9.3
+  version: 2.10.0
   homepage: https://github.com/lis022892-dot/misevane
 ---
 
@@ -94,8 +94,11 @@ physics), `camera_spec` (v2.5: parametric camera build/lint),
 `lottie_export` (v2.5: motion spec → Lottie JSON / validate),
 `shot_spec` (v2.6: single-shot second-by-second timeline,
 camera trajectory, BPM beat map, element-derived negatives),
-`resume_plan`, and the casebook tools `list_cases`,
-`get_case`, `dry_run_check`. Storyboard/auto/shot-card tools accept a
+`resume_plan`, the casebook tools `list_cases`,
+`get_case`, `dry_run_check`, and the MiseAtlas reference-gallery
+tools `atlas_search`, `atlas_random_recipe`, `atlas_build_prompt`
+(pose/costume/portrait/accessory cards from the live public gallery
+index; compose-station zh/en prompts). Storyboard/auto/shot-card tools accept a
 `reference` case id. Use the tools when present; use the CLI
 otherwise.
 
